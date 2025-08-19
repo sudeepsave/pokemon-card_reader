@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: pokemon-card-reader
+    env: python
+    plan: free
+    region: singapore  # or 'oregon', 'frankfurt', etc.
+    buildCommand: ""
+    startCommand: uvicorn pokemon_card_reader:app --host 0.0.0.0 --port 10000
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11
